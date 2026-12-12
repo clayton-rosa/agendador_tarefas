@@ -11,5 +11,5 @@ public interface UsuarioClient {
 
     @GetMapping("/usuario")
     UsuarioDTO buscarUsuarioPorEmail(@RequestParam("email") String email,
-                                     @RequestHeader("Authotization") String token);
+                                     @RequestHeader("Authorization") String token);
 }
