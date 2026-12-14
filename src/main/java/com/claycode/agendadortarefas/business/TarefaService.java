@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -25,6 +26,21 @@ public class TarefaService {
         dto.setDataCriacao(LocalDateTime.now());
         dto.setStatusNotificacaoEnum(StatusNotificacaoEnum.PENDENTE);
         Tarefa entity = tarefaMapper.paraTarefa(dto);
-        return tarefaMapper.paraTarefaDTO(tarefaRepository.save(entity));
+        return tarefaMapper.paraTarefaDTO(
+                tarefaRepository.save(entity)
+        );
+    }
+
+    public List<TarefaDTO> buscarTarefasAgendadasPorPeriodo(LocalDateTime dataInicial, LocalDateTime dataFinal) {
+        return tarefaMapper.paraListaTarefaDTO(
+                tarefaRepository.findByDataEventoBetween(dataInicial, dataFinal)
+        );
+    }
+
+    public List<TarefaDTO> buscarTarefasPorEmail(String token) {
+        String email = jwtUtil.extractUsername(token.substring(7));
+        return tarefaMapper.paraListaTarefaDTO(
+                tarefaRepository.findByEmailUsuario(email)
+        );
     }
 }
